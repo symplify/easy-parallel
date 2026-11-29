@@ -109,7 +109,9 @@ final class ParallelProcess
     public function quit(): void
     {
         $this->cancelTimer();
-        if (! $this->process->isRunning()) {
+
+        // process can be quit before start() or bindConnection() ran
+        if (! isset($this->process) || ! $this->process->isRunning()) {
             return;
         }
 
@@ -117,7 +119,9 @@ final class ParallelProcess
             $pipe->close();
         }
 
-        $this->encoder->end();
+        if (isset($this->encoder)) {
+            $this->encoder->end();
+        }
     }
 
     public function bindConnection(Decoder $decoder, Encoder $encoder): void
