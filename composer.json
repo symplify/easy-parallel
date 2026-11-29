@@ -2,6 +2,7 @@
     "name": "symplify/easy-parallel",
     "description": "Helper package for easier CLI project parallelization",
     "license": "MIT",
+    "abandoned": true,
     "require": {
         "php": ">=8.4",
         "clue/ndjson-react": "^1.3",
